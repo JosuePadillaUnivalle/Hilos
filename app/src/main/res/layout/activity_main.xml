@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- Imagen de fondo a pantalla completa -->
+    <ImageView
+        android:id="@+id/fondoApp"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:src="@drawable/mi_fondo"
+        android:scaleType="centerCrop"
+        android:contentDescription="@string/app_name" />
+
+    <!-- Contenido: LinearLayout contenedor + ConstraintLayout interno -->
+    <LinearLayout
+        android:id="@+id/rootLinear"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/contentConstraint"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <!-- Título -->
+            <TextView
+                android:id="@+id/TextViewTitulo"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:text="Mi Primer Hilo"
+                android:textStyle="bold"
+                android:textSize="24sp"
+                android:textColor="#000000"
+                android:gravity="center"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                android:layout_marginTop="32dp" />
+
+            <!-- Botón ENVIAR -->
+            <Button
+                android:id="@+id/ButtonEnviar"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:text="ENVIAR"
+                android:textStyle="bold"
+                android:textColor="#000000"
+                android:background="@drawable/btn_transparente"
+                app:layout_constraintTop_toBottomOf="@id/TextViewTitulo"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                android:layout_marginTop="20dp"
+                android:layout_marginStart="24dp"
+                android:layout_marginEnd="24dp" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </LinearLayout>
+</FrameLayout>
